@@ -4,7 +4,7 @@ from sklearn import metrics
 from sklearn.metrics import confusion_matrix, ConfusionMatrixDisplay, roc_curve, precision_recall_curve
 from sklearn.calibration import calibration_curve
 from matplotlib import pyplot as plt
-from numpy import np
+import numpy as np
 # Functions of the performance for the classification model 
 def base_classif_perf(y_true, y_proba, threshold=0.5 ,positive_label = 1 ) -> None:
     """
