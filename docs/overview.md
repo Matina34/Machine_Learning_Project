@@ -28,6 +28,9 @@ The intended user is the Hotel Manager who will use our results to take decision
 
 The dataset is an open License dataset sourced from Kaggle. There are 119390 entries and 32 features. Our target variable y is ‘is_canceled’.
 
+Percentage of canceled bookings: 37.0%
+Percentage of not canceled bookings: 63.0%
+
 ### Feature Description
 
 | Feature | Description |
