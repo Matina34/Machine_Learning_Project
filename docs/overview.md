@@ -2,7 +2,7 @@
 
 ---
 
-## 1. Introduction
+## Introduction
 
 ### Hotel Booking Cancellation Prediction Machine Learning Model
 
@@ -16,13 +16,13 @@ Revenue profit is the strongest driver of a business. In dynamics environment li
 
 ---
 
-## 2. Business Understanding
+## Business Understanding
 
 The intended user is the Hotel Manager who will use our results to take decisions which can be contacting the customer who are likely to cancel, send them a reminder email , offer them incentives or possibility to deposit.
 
 ---
 
-## 3. Dataset Overview
+## Dataset Overview
 
 **Source:** [Hotel booking demand](https://www.kaggle.com/datasets/jessemostipak/hotel-booking-demand)
 
@@ -66,29 +66,25 @@ The dataset is an open License dataset sourced from Kaggle. There are 119390 ent
 
 ---
 
-## 4. Methodology
+## Methodology
 
 We Arushi, Matina and Alvard worked cohesively in a team. Arushi did Logistic Regression and Gradient Boosting. Matina did Random Forest and XG Boost and Alvard did KNN and Cat Boost. All decisions were taken after collective discussions. We helped each other with individual work and explored git operations together for the first time : )
 
-### 4.1 Data Splitting
+### Data Splitting
 
 We took the most recent 20% of the data as the test set and the next recent 20% as validation set, and the remaining 60% as the training set.
 
-### 4.2 Evaluation Framework
+| Set | Rows | Period |
+|---|---|---|
+| Train | 71,632 | 2015-07-01 → 2016-11-07 |
+| Validation | 23,878 | 2016-11-07 → 2017-04-22 |
+| Test | 23,878 | 2017-04-22 → 2017-08-31 |
 
-- ROC-AUC
-- PR-AUC
-- Brier
-- Log loss
-- Error between the predicted vs actual revenue lost.
-- Accuracy
-- Recall
-- Precision
-- F1 score
+The validation set is used for tuning hyperparameters, choosing decision thresholds, and calibration.
 
 ---
 
-## 5. Limitations
+## Limitations
 
 - The dataset has no Booking_ID so we do not know If a booking is duplicate or not.
 - Ø  Final model limitation.
