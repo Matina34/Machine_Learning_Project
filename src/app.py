@@ -7,6 +7,7 @@ import pandas as pd
 import yaml
 
 TARGET = "is_canceled"
+ROOT = Path(__file__).resolve().parent.parent   # main project folder (one level above src/)
 
 # Exact 10 categorical columns produced by transformers.py
 categorical_columns = [
@@ -32,7 +33,7 @@ def load_resources(data_path: str, model_path: str) -> dict:
     """
     Load the (held-out) test data and the trained model.
     """
-    df = pd.read_csv(data_path)
+    df = pd.read_csv(ROOT / data_path)
     y = df[TARGET]
     x = df.drop(columns=[TARGET])
 
@@ -41,7 +42,7 @@ def load_resources(data_path: str, model_path: str) -> dict:
         if col in x.columns:  
             x[col] = x[col].fillna("Unknown").astype(str)
 
-    with open(model_path, "rb") as file:
+    with open(ROOT / model_path, "rb") as file:
         model = dill.load(file)
 
     defaults = x.mode().iloc[[0]].copy()
@@ -115,7 +116,7 @@ def build_app(config_path: str | Path) -> gr.Blocks:
     with gr.Blocks(title="Hotel cancellation predictor") as demo:
         gr.Markdown("# Hotel booking cancellation predictor")
 
-        image_path = Path(__file__).resolve().parent / "hotel_banner.jpg"
+        image_path = ROOT / "hotel_banner.jpg"
         
         gr.Image(
                 value=str(image_path),
@@ -164,6 +165,6 @@ def run_app(config_path: str | Path):
 
 
 if __name__ == "__main__":
-    run_app("config.yaml")
+    run_app(ROOT / "config.yaml")
  
         
