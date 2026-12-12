@@ -178,7 +178,7 @@ def run_webui(config_path: str | Path):
     """
     Launch the hotel cancellation webui.
     """
-    build_webui(config_path).launch(show_error=True)
+    build_webui(config_path).launch(show_error=True, share=True)
 
 
 if __name__ == "__main__":
