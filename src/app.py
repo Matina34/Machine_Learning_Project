@@ -7,9 +7,9 @@ import pandas as pd
 import yaml
 
 TARGET = "is_canceled"
-ROOT = Path(__file__).resolve().parent.parent   # main project folder (one level above src/)
+ROOT = Path(__file__).resolve().parent.parent   
 
-# Exact 10 categorical columns produced by transformers.py
+
 categorical_columns = [
     "hotel",
     "arrival_date_month",
