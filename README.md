@@ -89,4 +89,4 @@ From the main project folder:
 uv run python src/app.py
 # Or, if using pip: python src/app.py
 ```
-Then open **http://127.0.0.1:7860** in your browser. The app loads `model.pkl` and `test_data.csv` (paths set in `config.yaml`); a trained model is already included, so the notebook does not need to be run first.
+Then open **https://2babbdc064eb736095.gradio.live/** in your browser. The app loads `model.pkl` and `test_data.csv` (paths set in `config.yaml`); a trained model is already included, so the notebook does not need to be run first.
