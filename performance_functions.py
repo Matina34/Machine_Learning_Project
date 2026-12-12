@@ -1,10 +1,5 @@
-from sklearn.metrics import roc_auc_score, average_precision_score, brier_score_loss, log_loss
-from sklearn.calibration import CalibrationDisplay
 from sklearn import metrics
-from sklearn.metrics import confusion_matrix, ConfusionMatrixDisplay, roc_curve, precision_recall_curve
-from sklearn.calibration import calibration_curve
-from matplotlib import pyplot as plt
-import numpy as np
+from sklearn.metrics import roc_auc_score, average_precision_score, brier_score_loss, log_loss
 # Functions of the performance for the classification model 
 def base_classif_perf(y_true, y_proba, threshold=0.5 ,positive_label = 1 ) -> None:
     """
