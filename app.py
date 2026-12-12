@@ -38,7 +38,7 @@ def load_resources(data_path: str, model_path: str) -> dict:
 
     # Ensure all categorical columns are clean strings for CatBoost
     for col in categorical_columns:
-        if col in x.columns:
+        if col in x.columns:  
             x[col] = x[col].fillna("Unknown").astype(str)
 
     with open(model_path, "rb") as file:
@@ -46,7 +46,7 @@ def load_resources(data_path: str, model_path: str) -> dict:
 
     defaults = x.mode().iloc[[0]].copy()
     numeric_columns = x.select_dtypes(include="number").columns
-    defaults[numeric_columns] = x[numeric_columns].median()
+    defaults.loc[:, numeric_columns] = x[numeric_columns].median().values
 
     for col in categorical_columns:
         if col in defaults.columns:
