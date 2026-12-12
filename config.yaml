@@ -1,0 +1,2 @@
+data_path: "test_data.csv"
+model_path: "model.pkl"
